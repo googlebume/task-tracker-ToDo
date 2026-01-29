@@ -26,12 +26,13 @@ export class TasksService {
             throw new BadRequestException('Назва задачі не може бути порожньою');
         }
 
-        const isImportant = data.title.endsWith('!');
+        const normalizedTitle = this.capitalizeFirstWord(data.title);
+        const isImportant = normalizedTitle.endsWith('!');
 
         try {
             return await this.prisma.task.create({
                 data: {
-                    ...data,
+                    title: normalizedTitle,
                     isImportant,
                 },
             });
@@ -63,7 +64,7 @@ export class TasksService {
         try {
             await this.prisma.note.create({
                 data: {
-                    text,
+                    text: this.capitalizeFirstWord(text),
                     taskId,
                 },
             });
@@ -72,5 +73,14 @@ export class TasksService {
         } catch (error) {
             throw new InternalServerErrorException('Не вдалося зберегти нотатку');
         }
+    }
+
+    private capitalizeFirstWord(value: string): string {
+        const trimmed = value.trim();
+        if (!trimmed) return trimmed;
+
+        const [first, ...rest] = trimmed.split(' ');
+        const firstCapitalized = first.charAt(0).toUpperCase() + first.slice(1);
+        return [firstCapitalized, ...rest].join(' ');
     }
 }
