@@ -1,0 +1,183 @@
+.tasks-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: white;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: normal;
+  }
+}
+
+.content {
+  width: 1000px;
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.create-task {
+  margin-bottom: 2rem;
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+}
+
+.create-form {
+  display: flex;
+  gap: 0.5rem;
+
+  input {
+    flex: 1;
+  }
+}
+
+.tasks-list {
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+}
+
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: #000;
+}
+
+.task-card {
+  margin-bottom: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &.important {
+    border-left: 2px solid #000;
+  }
+
+  &.completed {
+    opacity: 0.6;
+  }
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+
+  .task-title-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0;
+
+    &.completed-text {
+      text-decoration: line-through;
+      color: #6c757d;
+    }
+  }
+
+  .task-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: normal;
+    border: 1px solid #000;
+  }
+
+  .important-badge {
+    background-color: transparent;
+    color: #000;
+  }
+
+  .completed-badge {
+    background-color: transparent;
+    color: #666;
+    border-color: #666;
+  }
+
+  .task-date {
+    font-size: 0.85rem;
+    color: #666;
+    white-space: nowrap;
+  }
+}
+
+.notes-section {
+  margin-bottom: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #000;
+
+  h4 {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #000;
+    font-weight: normal;
+  }
+}
+
+.notes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-date {
+      font-size: 0.8rem;
+      color: #666;
+      margin-left: 1rem;
+    }
+  }
+}
+
+.add-note-form {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #000;
+
+  textarea {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.note-actions {
+  display: flex;
+  gap: 0.5rem;
+}
