@@ -13,7 +13,12 @@ export class TasksService {
     async getAllTasks() {
         try {
             return await this.prisma.task.findMany({
-                include: { notes: true },
+                include: {
+                    notes: {
+                        take: 5,
+                        orderBy: { createdAt: 'desc' }
+                    }
+                },
                 orderBy: { createdAt: 'desc' },
             });
         } catch (error) {
